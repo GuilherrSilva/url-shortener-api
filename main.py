@@ -44,27 +44,17 @@ def gerar_codigo_unico(cursor, tamanho: int = 6) -> str:
             return codigo
 
 
-# ---------------------------------------------------------------------------
-# SEGURANÇA: rate limiting simples baseado em memória.
-# Guarda, pra cada IP, os horários das últimas requisições. Se o IP passar de
-# um limite dentro de uma janela de tempo, é bloqueado temporariamente.
-#
-# Limitação importante: isso é um limitador "in-memory" — funciona bem pra
-# projeto de portfólio/estudo rodando em um único processo, mas não é o
-# ideal pra produção com múltiplos servidores (nesse caso o certo seria usar
-# Redis). Vale mencionar essa limitação no seu README, mostra que você
-# entende o trade-off.
-# ---------------------------------------------------------------------------
+
 HISTORICO_REQUISICOES = defaultdict(list)
-LIMITE_REQUISICOES = 10       # máximo de requisições
-JANELA_SEGUNDOS = 60          # por minuto
+LIMITE_REQUISICOES = 10      
+JANELA_SEGUNDOS = 60         
 
 
 def verificar_rate_limit(ip: str):
     agora = time.time()
     historico = HISTORICO_REQUISICOES[ip]
 
-    # Remove requisições antigas (fora da janela de tempo)
+  
     historico[:] = [t for t in historico if agora - t < JANELA_SEGUNDOS]
 
     if len(historico) >= LIMITE_REQUISICOES:
@@ -76,13 +66,7 @@ def verificar_rate_limit(ip: str):
     historico.append(agora)
 
 
-# ---------------------------------------------------------------------------
-# SEGURANÇA: bloqueio de domínios óbvios de risco (localhost, IPs privados).
-# Isso evita que alguém use seu encurtador pra mascarar links que apontam
-# pra dentro da sua própria rede/servidor (ataque conhecido como SSRF-ish
-# quando o link é usado por um sistema automatizado, ou phishing quando é
-# usado por humanos). Não é uma lista exaustiva, mas é uma primeira camada.
-# ---------------------------------------------------------------------------
+
 DOMINIOS_BLOQUEADOS = ["localhost", "127.0.0.1", "0.0.0.0", "169.254.169.254"]
 
 
@@ -96,13 +80,7 @@ def validar_url_segura(url: str):
             )
 
 
-# ---------------------------------------------------------------------------
-# INTERFACE WEB: página HTML simples com um formulário.
-# Em vez de exigir que o usuário use o /docs ou curl, ele só abre o site,
-# cola o link, e vê o resultado na tela. O JavaScript dentro do HTML faz uma
-# chamada "fetch" pro endpoint POST /encurtar (o mesmo que já existia) e
-# escreve a resposta na página, sem precisar recarregar.
-# ---------------------------------------------------------------------------
+
 PAGINA_HTML = """
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -207,13 +185,13 @@ def redirecionar(codigo: str):
         if resultado is None:
             raise HTTPException(status_code=404, detail="Link encurtador não encontrado")
 
-        # Soma 1 clique cada vez que o link é acessado.
+      
         cursor.execute(
             "UPDATE encurtador SET cliques = cliques + 1 WHERE codigo = ?", (codigo,)
         )
         conexao.commit()
 
-    # CORREÇÃO: Usar resultado[0] para pegar a string da URL, não a tupla inteira
+   
     return RedirectResponse(url=resultado[0])
 
 
@@ -230,7 +208,7 @@ def estatisticas(codigo: str):
     if resultado is None:
         raise HTTPException(status_code=404, detail="Link encurtador não encontrado")
 
-    # FINALIZAÇÃO: Fechamento correto do dicionário de retorno
+    
     return {
         "codigo": codigo,
         "url_original": resultado[0],

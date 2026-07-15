@@ -46,15 +46,15 @@ def gerar_codigo_unico(cursor, tamanho: int = 6) -> str:
 
 
 HISTORICO_REQUISICOES = defaultdict(list)
-LIMITE_REQUISICOES = 10      
-JANELA_SEGUNDOS = 60         
+LIMITE_REQUISICOES = 10       
+JANELA_SEGUNDOS = 60          
 
 
 def verificar_rate_limit(ip: str):
     agora = time.time()
     historico = HISTORICO_REQUISICOES[ip]
 
-  
+   
     historico[:] = [t for t in historico if agora - t < JANELA_SEGUNDOS]
 
     if len(historico) >= LIMITE_REQUISICOES:
@@ -64,7 +64,6 @@ def verificar_rate_limit(ip: str):
         )
 
     historico.append(agora)
-
 
 
 DOMINIOS_BLOQUEADOS = ["localhost", "127.0.0.1", "0.0.0.0", "169.254.169.254"]
@@ -78,8 +77,6 @@ def validar_url_segura(url: str):
                 status_code=400,
                 detail="Este domínio não é permitido por motivos de segurança.",
             )
-
-
 
 PAGINA_HTML = """
 <!DOCTYPE html>
@@ -185,13 +182,12 @@ def redirecionar(codigo: str):
         if resultado is None:
             raise HTTPException(status_code=404, detail="Link encurtador não encontrado")
 
-      
+     
         cursor.execute(
             "UPDATE encurtador SET cliques = cliques + 1 WHERE codigo = ?", (codigo,)
         )
         conexao.commit()
 
-   
     return RedirectResponse(url=resultado[0])
 
 
@@ -208,16 +204,21 @@ def estatisticas(codigo: str):
     if resultado is None:
         raise HTTPException(status_code=404, detail="Link encurtador não encontrado")
 
-    
     return {
         "codigo": codigo,
         "url_original": resultado[0],
         "cliques": resultado[1],
-        "criado_em": resultado[2]
+        "criado_em": resultado[2],
     }
 
 
 if __name__ == "__main__":
+    import os
     import uvicorn
-    uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)
+
+
+    porta = int(os.environ.get("PORT", 8000))
+
+
+    uvicorn.run("main:app", host="0.0.0.0", port=porta, reload=False)
 

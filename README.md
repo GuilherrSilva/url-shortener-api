@@ -91,17 +91,6 @@ pytest tests/ -v
 │   └── test_main.py      # Testes automatizados
 └── README.md
 
-
-🗺️ Possíveis evoluções futuras
-
-
- Autenticação de usuários (cada um gerencia seus próprios links)
- Expiração de links (TTL)
- Migração para PostgreSQL + Docker
- Migrações de banco com Alembic
-
-
-
 📄 Licença
 
 Este projeto está sob a licença MIT — veja o arquivo LICENSE para mais detalhes.

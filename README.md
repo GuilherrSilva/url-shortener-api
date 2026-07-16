@@ -5,13 +5,11 @@ API de encurtamento de links construída com FastAPI e SQLite, com interface web
 
 Projeto desenvolvido como parte do meu aprendizado em Python e desenvolvimento de APIs, aplicando boas práticas de validação de dados, testes automatizados e segurança.
 
-
-
-<!-- Dpss eu coloco um videozinho funcionando -->
+https://github.com/user-attachments/assets/35ead1ca-cd98-48bd-8e18-fb23ccc3b344
 
 🚀 Demo ao vivo
 
-Acesse o projeto aqui <!-- Vou add o link dpsss -->
+Acesse o projeto aqui: https://url-shortener-api-production-1a73.up.railway.app
 
 
 ✨ Funcionalidades
@@ -63,7 +61,7 @@ Instalação
 
 bash# Clone o repositório
 git clone https://github.com/GuilherrSilva/url-shortener-api
-cd seu-repositorio
+cd url-shortener-api
 
 # Instale as dependências
 pip install -r requirements.txt

@@ -83,13 +83,16 @@ pytest tests/ -v
 
 📁 Estrutura do projeto
 
-.
+```text
+
 ├── main.py              # Aplicação FastAPI (rotas, lógica, interface)
 ├── requirements.txt      # Dependências do projeto
 ├── tests/
 │   ├── conftest.py       # Configuração e fixtures dos testes
 │   └── test_main.py      # Testes automatizados
 └── README.md
+```
+
 
 📄 Licença
 

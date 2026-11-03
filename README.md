@@ -9,7 +9,7 @@ https://github.com/user-attachments/assets/35ead1ca-cd98-48bd-8e18-fb23ccc3b344
 
 🚀 Demo ao vivo
 
-Acesse o projeto aqui: https://url-shortener-api-production-1a73.up.railway.app
+Acesse o projeto aqui: https://url-shortener-api-ypo3.onrender.com
 
 
 ✨ Funcionalidades
